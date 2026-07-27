@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600" role="img" aria-labelledby="title desc">
+  <title id="title">AI Manufacturing and Scientific Data Assistant architecture</title>
+  <desc id="desc">Streamlit sends life-sciences questions to a LangGraph orchestrator, which uses Ollama, Chroma retrieval, and local FastMCP tools powered by Pandas. Results return as cited findings, charts, and a trace.</desc>
+  <defs>
+    <style>
+      .bg { fill:#f8fafc; } .title { font:700 42px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; fill:#0f172a; }
+      .sub { font:400 21px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; fill:#475569; }
+      .h { font:700 23px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; fill:#0f172a; }
+      .t { font:400 18px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; fill:#334155; }
+      .small { font:600 16px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; fill:#475569; }
+      .box { stroke-width:2; rx:18; } .arrow { stroke:#64748b; stroke-width:4; fill:none; marker-end:url(#arrow); }
+    </style>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#64748b"/></marker>
+  </defs>
+  <rect class="bg" width="1600" height="1600"/>
+  <g transform="translate(0 340)">
+  <text class="title" x="80" y="78">AI Manufacturing &amp; Scientific Data Assistant</text>
+  <text class="sub" x="80" y="116">Local • synthetic life-sciences data • bounded workflow • evidence and tool trace visible</text>
+  <rect x="80" y="205" width="275" height="210" class="box" fill="#dbeafe" stroke="#2563eb"/>
+  <text class="h" x="115" y="260">Streamlit UI</text><text class="t" x="115" y="300">Question + selected CSVs</text><text class="t" x="115" y="333">Findings, citations, chart</text><text class="t" x="115" y="366">Expandable tool trace</text>
+  <rect x="535" y="180" width="405" height="260" class="box" fill="#ede9fe" stroke="#7c3aed"/>
+  <text class="h" x="570" y="235">LangGraph orchestrator</text><text class="t" x="570" y="280">Typed request state</text><text class="t" x="570" y="314">Route: answer / retrieve / analyse / both</text><text class="t" x="570" y="348">Synthesis with evidence</text><text class="small" x="570" y="402">No unconstrained agent loop</text>
+  <rect x="1110" y="160" width="330" height="175" class="box" fill="#dcfce7" stroke="#16a34a"/>
+  <text class="h" x="1145" y="215">Ollama</text><text class="t" x="1145" y="255">DeepSeek-R1 (tested)</text><text class="t" x="1145" y="288">Configurable models + embeddings</text>
+  <rect x="1060" y="490" width="390" height="210" class="box" fill="#ffedd5" stroke="#ea580c"/>
+  <text class="h" x="1095" y="545">RAG service</text><text class="t" x="1095" y="585">Chroma local collection</text><text class="t" x="1095" y="618">Synthetic SOPs + protocols</text><text class="t" x="1095" y="651">Chunks + source metadata</text>
+  <rect x="520" y="520" width="390" height="210" class="box" fill="#fce7f3" stroke="#db2777"/>
+  <text class="h" x="555" y="575">FastMCP server (stdio)</text><text class="t" x="555" y="615">describe / summarise / compare</text><text class="t" x="555" y="648">read-only parameterised tools</text><text class="t" x="555" y="681">structured chart data</text>
+  <rect x="90" y="545" width="300" height="160" class="box" fill="#ecfccb" stroke="#65a30d"/>
+  <text class="h" x="125" y="600">Pandas + charts</text><text class="t" x="125" y="640">Synthetic batch / QC / lab CSVs</text><text class="t" x="125" y="673">Plotly or Matplotlib</text>
+  <path class="arrow" d="M355 310 H525"/><path class="arrow" d="M940 270 H1100"/><path class="arrow" d="M940 375 C1040 375 1010 575 1050 575"/>
+  <path class="arrow" d="M730 440 V510"/><path class="arrow" d="M390 625 H510"/><path class="arrow" d="M1060 680 C970 760 830 770 730 735"/><path class="arrow" d="M730 520 C600 480 470 470 350 400"/>
+  <text class="small" x="382" y="292">request</text><text class="small" x="977" y="250">generate / embed</text><text class="small" x="970" y="515">retrieve chunks</text><text class="small" x="746" y="493">tool call</text><text class="small" x="396" y="605">analysis result</text><text class="small" x="432" y="456">answer + evidence</text>
+  <text class="sub" x="80" y="845">Guardrails: synthetic local data • request-scoped access • bounded FastMCP tools • no writes • cited evidence</text>
+  </g>
+</svg>
