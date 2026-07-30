@@ -1,0 +1,7 @@
+sample_id,batch_id,test_name,result_value,result_unit,specification_low,specification_high,analyst,test_date
+QC-2401-POT,LC-2401,Potency,100.4,% label claim,95.0,105.0,A. Rivera,2025-01-16
+QC-2401-APP,LC-2401,Appearance,1.0,visual score,1.0,1.0,A. Rivera,2025-01-16
+QC-2402-POT,LC-2402,Potency,99.8,% label claim,95.0,105.0,A. Rivera,2025-02-13
+QC-2402-APP,LC-2402,Appearance,1.0,visual score,1.0,1.0,A. Rivera,2025-02-13
+QC-2403-POT,LC-2403,Potency,95.6,% label claim,95.0,105.0,J. Chen,2025-03-20
+QC-2403-APP,LC-2403,Appearance,1.0,visual score,1.0,1.0,J. Chen,2025-03-20

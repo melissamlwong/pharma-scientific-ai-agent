@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pharma-scientific-ai-agent"
+version = "0.1.0"
+description = "Local synthetic life-sciences analysis demonstration"
+requires-python = ">=3.11"
+dependencies = [
+  "chromadb>=0.5,<2",
+  # Pin to a release with an Intel macOS wheel so no Xcode build is required.
+  "cryptography>=43,<46",
+  "fastmcp>=2.0,<3",
+  "langgraph>=0.2,<2",
+  # Chroma's newest ONNX Runtime wheel is Apple-silicon-only; retain Intel Mac support.
+  "onnxruntime>=1.18,<1.21; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+  "ollama>=0.6,<1",
+  "pandas>=2.2,<3",
+  "plotly>=5.24,<7",
+  "streamlit>=1.38,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.8,<1",
+]
+
+[tool.setuptools]
+py-modules = ["config"]
+
+[tool.setuptools.packages.find]
+include = ["agent*", "rag*", "streamlit_ui*"]
+exclude = ["data*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

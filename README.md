@@ -4,7 +4,8 @@ Pharma Scientific AI Agent is a local AI assistant for healthcare and life-scien
 
 The application runs locally with Streamlit, LangGraph, Ollama, Chroma, FastMCP, Pandas, and Plotly or Matplotlib. It is designed to make the evidence path visible: users can inspect sources, tool inputs, data summaries, and chart provenance alongside each response.
 
-> Status: design complete; implementation will be built and reviewed module by module. This repository intentionally contains no application code yet.
+> Status: the local MVP is implemented and verified with offline tests. A running Ollama
+> service and an explicitly created local document index are required for interactive use.
 
 ## What it does
 
@@ -93,7 +94,6 @@ This MVP models useful boundaries but is not a validated GxP system.
 ```text
 pharma-scientific-ai-agent/
 ├── README.md
-├── ci.yml                       # visible CI definition; see note below
 ├── pyproject.toml
 ├── Dockerfile
 ├── docker-compose.yml
@@ -124,13 +124,15 @@ pharma-scientific-ai-agent/
 ├── storage/                      # ignored local Chroma index/cache
 └── tests/
     ├── test_agent.py
+    ├── test_end_to_end.py
     ├── test_rag.py
     └── test_mcp_server.py
 ```
 
 `storage/`, runtime uploads, local model artefacts, and `.env` should be ignored by Git. Docker files are for reproducible local packaging, not deployment.
 
-> GitHub Actions only discovers executable workflows under `.github/workflows/`. The root `ci.yml` is intentionally visible in this proposed layout; when CI is implemented, its executable copy must remain at `.github/workflows/ci.yml` (or be generated there) for GitHub to run it.
+The executable CI definition is `.github/workflows/ci.yml`. It installs the development
+dependencies, runs the offline test suite, and runs Ruff; it does not deploy anything.
 
 ## Documentation
 
@@ -140,6 +142,75 @@ pharma-scientific-ai-agent/
 - [Roadmap](docs/roadmap.md)
 - [Folder structure](docs/folder_structure.md)
 
-## Next step
+## Run locally
 
-Create synthetic batch/QC/lab CSVs and a small synthetic knowledge pack, then establish the Streamlit/Ollama baseline. Build and test RAG and FastMCP independently before integrating them in the LangGraph workflow.
+Requires Python 3.11+ and a local Ollama installation. In separate terminals, create the
+environment, start Ollama, pull both configured models, build the local RAG index, and start
+the application:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+ollama serve
+ollama pull deepseek-r1:latest
+ollama pull nomic-embed-text
+python -c "from rag.rag import ingest_markdown_documents; print(ingest_markdown_documents())"
+streamlit run streamlit_ui/app.py
+```
+
+The default chat model and local host are configurable through environment variables listed
+in [.env.example](.env.example). Shells do not load that file automatically; export the
+values you want to override. Uploaded files are session-only, while the bundled synthetic
+catalogue and local Chroma index provide the verified RAG and analysis paths.
+
+`OLLAMA_TIMEOUT_SECONDS` defaults to 120 seconds so a local model has time to load and answer. Increase it for a slower machine or a larger model.
+
+## Run with Docker
+
+Docker Desktop must be running. Start Ollama in a host terminal so it accepts connections
+from Docker Desktop, then pull both models:
+
+```bash
+OLLAMA_HOST=0.0.0.0:11434 ollama serve
+ollama pull deepseek-r1:latest
+ollama pull nomic-embed-text
+```
+
+Binding Ollama to `0.0.0.0` exposes it beyond loopback, so use this only on a trusted local
+network and stop it after the demonstration. The Compose service connects through
+`host.docker.internal`, uses the committed `uv.lock`, mounts synthetic data read-only, and
+persists only the disposable Chroma index:
+
+```bash
+docker compose up --build
+```
+
+On macOS Docker Desktop, the container reaches the host Ollama service through
+`host.docker.internal`.
+
+Create the index in the running container once, then open <http://localhost:8501>:
+
+```bash
+docker compose exec app uv run --no-sync python -c "from rag.rag import ingest_markdown_documents; print(ingest_markdown_documents())"
+```
+
+This is reproducible local packaging only; no image publishing or deployment automation is
+included.
+
+## Verify the repository
+
+These commands exercise the RAG boundary, FastMCP validation and stdio transport, all agent
+routes, UI helpers, and the canned combined scenario without Ollama:
+
+```bash
+python -m pytest
+python -m ruff check .
+docker compose config
+```
+
+The example questions and expected evidence are recorded in
+[docs/demo_script.md](docs/demo_script.md). After starting the application, select the
+datasets named by a scenario, paste its question, and compare the visible citations, tool
+summary, route, limitations, and chart with that document. Results are synthetic
+demonstrations and never authorize patient care, root-cause conclusions, or batch disposition.

@@ -7,6 +7,10 @@ venv/
 # Streamlit
 .streamlit/secrets.toml
 
+# Local runtime data
+storage/
+uploads/
+
 # macOS
 .DS_Store
 
@@ -18,10 +22,15 @@ venv/
 
 # Testing
 .pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
 # Build
 dist/
 build/
+*.egg-info/
 
 # Logs
 *.log

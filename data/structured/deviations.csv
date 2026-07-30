@@ -1,0 +1,2 @@
+deviation_id,batch_id,opened_date,category,description,initial_impact_assessment,investigation_status,root_cause,hypothesis_disposition
+DEV-2025-0042,LC-2403,2025-03-19,Temperature excursion,Intermediate hold reached 9.2 C for 35 minutes before correction,Potential impact to potency; batch quarantined,Open,Not established,Await QA disposition after investigation

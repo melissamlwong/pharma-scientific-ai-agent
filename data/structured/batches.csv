@@ -1,0 +1,4 @@
+batch_id,product_code,product_name,manufacture_date,fill_line,planned_batch_size_vials,actual_batch_size_vials,hold_temperature_c,hold_time_hours,status
+LC-2401,LC50,LumaCure 50 mg/mL,2025-01-14,Line-2,12000,11984,5.1,18.2,Released
+LC-2402,LC50,LumaCure 50 mg/mL,2025-02-11,Line-2,12000,11976,5.0,17.8,Released
+LC-2403,LC50,LumaCure 50 mg/mL,2025-03-18,Line-2,12000,11968,9.2,18.6,Quarantined pending investigation

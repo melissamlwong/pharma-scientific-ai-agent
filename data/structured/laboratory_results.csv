@@ -1,0 +1,5 @@
+lab_result_id,sample_id,batch_id,method_id,run_type,potency_percent_label_claim,system_suitability_pass,review_status,reported_date
+LAB-2401-01,QC-2401-POT,LC-2401,AP-LC50-01,Initial,100.4,True,Approved,2025-01-16
+LAB-2402-01,QC-2402-POT,LC-2402,AP-LC50-01,Initial,99.8,True,Approved,2025-02-13
+LAB-2403-01,QC-2403-POT,LC-2403,AP-LC50-01,Initial,95.6,True,Under investigation,2025-03-20
+LAB-2403-02,QC-2403-POT,LC-2403,AP-LC50-01,Repeat,96.1,True,Under investigation,2025-03-21
