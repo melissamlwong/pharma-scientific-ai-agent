@@ -10,4 +10,4 @@ COPY . .
 RUN uv sync --frozen --no-dev
 
 EXPOSE 8501
-CMD ["uv", "run", "--no-sync", "streamlit", "run", "streamlit_ui/app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+CMD ["uv", "run", "--no-sync", "python", "container_entrypoint.py"]

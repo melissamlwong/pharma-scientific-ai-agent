@@ -180,20 +180,15 @@ ollama pull nomic-embed-text
 Binding Ollama to `0.0.0.0` exposes it beyond loopback, so use this only on a trusted local
 network and stop it after the demonstration. The Compose service connects through
 `host.docker.internal`, uses the committed `uv.lock`, mounts synthetic data read-only, and
-persists only the disposable Chroma index:
+persists only the disposable Chroma index. On first startup it builds the missing index from
+the bundled Markdown documents; later starts reuse the populated index:
 
 ```bash
 docker compose up --build
 ```
 
 On macOS Docker Desktop, the container reaches the host Ollama service through
-`host.docker.internal`.
-
-Create the index in the running container once, then open <http://localhost:8501>:
-
-```bash
-docker compose exec app uv run --no-sync python -c "from rag.rag import ingest_markdown_documents; print(ingest_markdown_documents())"
-```
+`host.docker.internal`. Open <http://localhost:8501> after startup completes.
 
 This is reproducible local packaging only; no image publishing or deployment automation is
 included.

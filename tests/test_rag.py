@@ -12,7 +12,7 @@ chromadb = pytest.importorskip("chromadb")
 from chromadb.api.types import Documents, EmbeddingFunction, Embeddings
 
 from config import Settings
-from rag.rag import ingest_markdown_documents, retrieve
+from rag.rag import ensure_index_initialized, ingest_markdown_documents, retrieve
 
 
 class KeywordEmbedding(EmbeddingFunction[Documents]):
@@ -70,3 +70,22 @@ def test_document_only_acceptance_question_returns_cited_sop_sections(tmp_path: 
     assert all(chunk.citation.startswith("[") and chunk.citation.endswith("]") for chunk in evidence)
     assert any("within 1.0 percentage point" in chunk.text for chunk in evidence)
     assert any("Only Quality Assurance may decide batch disposition" in chunk.text for chunk in evidence)
+
+
+def test_index_initialization_is_idempotent(tmp_path: Path) -> None:
+    app_settings = Settings(chroma_dir=tmp_path / "chroma")
+    embeddings = KeywordEmbedding()
+
+    created = ensure_index_initialized(
+        app_settings=app_settings,
+        embedding_function=embeddings,
+    )
+    unchanged = ensure_index_initialized(
+        app_settings=app_settings,
+        embedding_function=embeddings,
+    )
+
+    assert created is not None
+    assert created.document_count == 4
+    assert created.chunk_count == 14
+    assert unchanged is None

@@ -47,6 +47,31 @@ class _MarkdownChunk:
     chunk_id: str
 
 
+def ensure_index_initialized(
+    *,
+    app_settings: Settings = settings,
+    embedding_function: Any | None = None,
+) -> IngestionResult | None:
+    """Create the configured collection only when it is missing or empty."""
+
+    from chromadb.errors import NotFoundError
+
+    client = _persistent_client(app_settings.chroma_dir)
+    try:
+        collection = client.get_collection(name=app_settings.chroma_collection)
+        if collection.count() > 0:
+            return None
+    except (NotFoundError, ValueError, KeyError):
+        # Chroma versions vary in the exception used for a missing collection.
+        pass
+
+    return ingest_markdown_documents(
+        app_settings=app_settings,
+        embedding_function=embedding_function,
+        replace=True,
+    )
+
+
 def format_citation(
     document_name: str, section: str, document_type: str, chunk_id: str
 ) -> str:
